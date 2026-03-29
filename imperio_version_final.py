@@ -83,6 +83,7 @@ class EstacionEspacial(Nave):
         self._pasaje = pasaje
         self._ubicacion = ubicacion
 
+
     def obtener_info_nave(self):
         return (f"Estacion espacial -> Nombre: {self._nombre}, "
                 f"Tripulación: {self._tripulacion}, Pasaje: {self._pasaje}, "
@@ -123,7 +124,7 @@ class CazaEstelar(Nave):
                 f"ID combate: {self._id_combat}, Clave: {self._clave}")
 
 
-# luego tenemos la relación entre los respuestos y el almacén. Los repuestos se guardan en el almacén, por tanto debemos tener los repuesto creados, y una vez estos existan ya podremos guardarlos en el almacen.
+# luego tenemos la relación entre los respuestos y el almacén, los repuestos se guardan en el almacén, por tanto debemos tener los repuesto creados, y una vez estos existan ya podremos guardarlos en el almacen.
 # el enunciado pide explícitamente que la cantidad sea privada, luego usamos __cantidad
 class Repuesto:
     def __init__(self, nombre: str, proveedor: str, cantidad_disp: int, precio: float):
@@ -151,7 +152,7 @@ class Repuesto:
     def obtener_precio(self):
         return self._precio
     
-    # actualizamos la cantidad de un repuesto sumándole la cantidad deseada a la cantidad actual de dicho documento
+    # actualizamos la cantidad de un repuesto sumándole la cantidad deseada a la cantidad actual de dicho repuesto
     def actualizar_cantidad(self, cantidad: int):
         nueva_cant = self.__cantidad_disp + cantidad
         if nueva_cant < 0:
@@ -194,7 +195,7 @@ class Almacen:
         self._lista_repuestos.append(nuevo_repuesto)
         print(f"El repuesto '{nuevo_repuesto.obtener_nombre()}' ha sido añadido al almacén.")
 
-    #una vez añadido dicho repuesto, se debe actualizar el stock de dicho repuesto en el almacén
+    # una vez añadido dicho repuesto, se debe actualizar el stock de dicho repuesto en el almacén
     def actualizar_stock(self, nombre_repuesto: str, cantidad_a_actualizar: int):
         for pieza in self._lista_repuestos:
             if pieza.obtener_nombre() == nombre_repuesto:
