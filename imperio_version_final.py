@@ -1,6 +1,6 @@
 # IMPLEMENTACIÓN DEL SOFTWARE IMPERIO GALÁCTICO
 
-# Importamos ABC (no ABCMeta directamente como clase base) y abstractmethod
+# importamos ABC (no ABCMeta directamente como clase base) y abstractmethod
 from abc import ABC, abstractmethod
 from enum import Enum
 
@@ -14,7 +14,7 @@ class RepuestoNoEncontradoError(Exception):
     '''Se lanza cuando un repuesto no existe en el almacén'''
     pass
 
-#Definimos los tipos enumeraciones para los conjuntos de ubicaciones de la clase Estacion Espacial y el conjunto de clases de Nave Estelar
+# definimos los tipos enumeraciones para los conjuntos de ubicaciones de la clase Estacion Espacial y el conjunto de clases de Nave Estelar
 class EUbicacion(Enum):
     ENDOR = "Endor"
     CUMULO_RAIMOS = "Cúmulo Raimos"
@@ -38,7 +38,7 @@ class Unidades_Combate_Imperiales(ABC):
         self._id_combat = id_combate
         self._clave = clave
 
-#seguimos con la clase Nave que hereda de la clase anterior
+# seguimos con la clase Nave que hereda de la clase anterior
 class Nave(Unidades_Combate_Imperiales):
     """Clase abstracta para las naves, que también hereda de UnidadCombate"""
     

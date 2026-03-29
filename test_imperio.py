@@ -44,7 +44,6 @@ def test_almacen_agrega_repuesto(almacen_vacio, repuesto_base):
     almacen_vacio.agrega_repuesto(repuesto_base)
     assert almacen_vacio.consultar_repuesto('R1') == True
 
-
 # comprobamos que se lanza la excepción cuando el repuesto no existe
 def test_almacen_actualizar_stock_inexistente(almacen_vacio):
     with pytest.raises(RepuestoNoEncontradoError):
